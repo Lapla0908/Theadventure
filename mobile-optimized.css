@@ -1,0 +1,711 @@
+/* ========================================
+   MOBILE OPTIMIZATION & BUG FIXES
+   Complete mobile enhancement file
+   ======================================== */
+
+/* ========== SMOOTH SCROLLING ========== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overscroll-behavior-y: contain;
+}
+
+/* ========== PREVENT ZOOM ON INPUT FOCUS ========== */
+@media (max-width: 768px) {
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        font-size: 16px !important;
+        /* Prevents iOS zoom */
+    }
+}
+
+/* ========== LOADING STATES ========== */
+button:disabled,
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* ========== ENHANCED TOUCH FEEDBACK ========== */
+@media (hover: none) and (pointer: coarse) {
+
+    button:active,
+    .btn:active,
+    .option-card:active,
+    .word-chip-modern:active,
+    .action-btn-enhanced:active {
+        transform: scale(0.95) !important;
+        transition: transform 0.1s ease !important;
+    }
+}
+
+/* ========== FIX BUTTON OVERFLOW ON ALL SCREENS ========== */
+@media (max-width: 768px) {
+
+    /* Container padding to prevent overflow */
+    .page {
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    .container {
+        padding: 0 10px !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Universal button fix */
+    button,
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger,
+    .btn-back {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Result screen buttons specific fix */
+    div[style*="text-align: center"] button {
+        max-width: calc(100% - 30px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Grid layout fixes */
+    .stats-grid,
+    .options-grid-modern {
+        width: 100% !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* ========== GAME HEADER MOBILE FIX ========== */
+@media (max-width: 768px) {
+    .game-stats-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .stat-item {
+        width: auto !important;
+        min-width: 120px !important;
+        justify-content: center !important;
+    }
+
+    .room-info-center {
+        width: 100% !important;
+        order: -1 !important;
+    }
+
+    .room-title-enhanced {
+        font-size: 1.4em !important;
+        text-align: center !important;
+        white-space: normal !important;
+        line-height: 1.3 !important;
+    }
+
+    .room-progress {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin-top: 8px !important;
+    }
+
+    .mini-progress-bar {
+        width: 100% !important;
+        max-width: 220px !important;
+        height: 8px !important;
+    }
+}
+
+/* ========== BREADCRUMB MOBILE IMPROVEMENT ========== */
+@media (max-width: 768px) {
+    .room-breadcrumb {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+        padding: 15px 10px !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+    }
+
+    .room-breadcrumb::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .breadcrumb-item {
+        display: inline-flex !important;
+        padding: 8px 12px !important;
+        font-size: 0.85em !important;
+    }
+
+    .room-icon {
+        font-size: 1.1em !important;
+    }
+
+    .room-name {
+        font-size: 0.9em !important;
+    }
+
+    .breadcrumb-arrow {
+        display: inline-block !important;
+        margin: 0 5px !important;
+    }
+}
+
+/* ========== FLASHCARD PAGE MOBILE FIX ========== */
+@media (max-width: 768px) {
+    .flashcard-content {
+        padding: 10px !important;
+    }
+
+    .flashcard-container {
+        padding: 15px 10px !important;
+        margin: 20px 0 !important;
+    }
+
+    .flashcard {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 400px !important;
+        margin: 0 auto !important;
+    }
+
+    .flashcard-inner {
+        height: 100% !important;
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+        padding: 35px 20px !important;
+    }
+
+    .word-header {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .word-header h3 {
+        font-size: 2.2em !important;
+        text-align: center !important;
+    }
+
+    .speak-btn-small {
+        margin: 0 auto !important;
+    }
+
+    .word-image {
+        font-size: 5em !important;
+        margin: 20px 0 !important;
+    }
+
+    .phonetic {
+        font-size: 1.3em !important;
+    }
+
+    #meaning {
+        font-size: 1.4em !important;
+        line-height: 1.5 !important;
+    }
+
+    #synonym {
+        font-size: 1.2em !important;
+    }
+}
+
+/* ========== GAME ROOM IMPROVEMENTS ========== */
+@media (max-width: 768px) {
+    .game-room-container {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 10px !important;
+    }
+
+    .room-left-panel,
+    .room-right-panel {
+        width: 100% !important;
+        padding: 20px 15px !important;
+    }
+
+    .question-card-modern {
+        padding: 25px 15px !important;
+        margin: 0 !important;
+    }
+
+    .question-icon-large {
+        font-size: 4em !important;
+        margin: 15px 0 !important;
+    }
+
+    .word-display {
+        padding: 20px 15px !important;
+    }
+
+    .word-title {
+        font-size: 2em !important;
+        line-height: 1.3 !important;
+    }
+
+    .word-meaning {
+        font-size: 1.1em !important;
+        margin-top: 10px !important;
+    }
+}
+
+/* ========== TREASURE/KEY SCENE MOBILE FIX ========== */
+@media (max-width: 768px) {
+    .treasure-scene {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 25px !important;
+        padding: 20px 10px !important;
+    }
+
+    .treasure-chest-display {
+        margin: 0 auto 20px !important;
+    }
+
+    .big-key-container {
+        position: relative !important;
+        width: 280px !important;
+        height: 280px !important;
+        margin: 0 auto !important;
+    }
+
+    .energy-circle {
+        width: 160px !important;
+        height: 160px !important;
+        margin: 0 auto !important;
+    }
+
+    .big-key {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .big-key-icon {
+        font-size: 70px !important;
+    }
+
+    .small-keys-circle {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .small-key {
+        position: absolute !important;
+        width: 45px !important;
+        height: 45px !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform-origin: 0 0 !important;
+        transform: rotate(var(--angle)) translate(140px, -22.5px) rotate(calc(-1 * var(--angle))) !important;
+    }
+
+    .key-icon {
+        font-size: 24px !important;
+    }
+
+    .key-number {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 11px !important;
+        line-height: 18px !important;
+    }
+
+    .energy-status {
+        width: 100% !important;
+        max-width: 320px !important;
+        margin: 20px auto 0 !important;
+        padding: 15px !important;
+        text-align: center !important;
+    }
+
+    .energy-bar {
+        width: 100% !important;
+        margin: 10px 0 !important;
+    }
+}
+
+/* ========== MONSTER/WITCH SCENES MOBILE ========== */
+@media (max-width: 768px) {
+    .character-showcase {
+        padding: 15px 10px !important;
+    }
+
+    .monster-new,
+    .witch-avatar,
+    .frog-avatar,
+    .character-icon {
+        font-size: 5em !important;
+    }
+
+    .witch-scene {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+    }
+
+    .witch-character,
+    .frog-player {
+        text-align: center !important;
+        margin: 10px 0 !important;
+    }
+
+    .witch-speech,
+    .frog-label {
+        font-size: 1em !important;
+        margin-top: 10px !important;
+    }
+
+    .potion-cauldron {
+        transform: scale(0.85) !important;
+        margin: 15px 0 !important;
+    }
+
+    .cauldron-pot {
+        width: 120px !important;
+        height: 120px !important;
+    }
+
+    .mistakes-counter {
+        margin-top: 15px !important;
+        padding: 12px 20px !important;
+    }
+
+    .mistakes-text {
+        font-size: 1.2em !important;
+    }
+}
+
+/* ========== WORD BANK & SENTENCE BUILDER ========== */
+@media (max-width: 768px) {
+    .word-bank-modern {
+        margin: 15px 0 !important;
+        padding: 15px 10px !important;
+    }
+
+    .bank-label,
+    .builder-label {
+        font-size: 0.85em !important;
+    }
+
+    .words-container {
+        min-height: 60px !important;
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .word-chip-modern {
+        padding: 12px 20px !important;
+        font-size: 1.05em !important;
+        margin: 4px !important;
+    }
+
+    .word-chip-modern.dragging {
+        opacity: 0.5 !important;
+        cursor: grabbing !important;
+    }
+
+    .sentence-builder {
+        margin: 15px 0 !important;
+        padding: 15px 10px !important;
+    }
+
+    .builder-content {
+        min-height: 100px !important;
+        padding: 15px 10px !important;
+        gap: 8px !important;
+    }
+
+    .builder-placeholder {
+        font-size: 1em !important;
+        color: #999 !important;
+    }
+}
+
+/* ========== ANIMATIONS MOBILE OPTIMIZATION ========== */
+@media (max-width: 768px) {
+
+    .monster-dance-animation,
+    .monster-punishment-animation,
+    .chest-broken-animation,
+    .big-key-charged-animation,
+    .treasure-chest-opening,
+    .potion-complete-animation,
+    .frog-inflated-animation {
+        max-width: 90% !important;
+        margin: 20px auto !important;
+        transform: scale(0.8) !important;
+    }
+
+    .dancing-monster,
+    .angry-monster,
+    .grabbed-player,
+    .broken-chest,
+    .inflated-frog,
+    .big-key-glow {
+        font-size: 4.5em !important;
+        margin: 15px auto !important;
+    }
+
+    .music-notes,
+    .spin-effect,
+    .sparkles,
+    .glow-effect {
+        transform: scale(0.85) !important;
+    }
+}
+
+/* ========== FEEDBACK & ALERTS ========== */
+@media (max-width: 768px) {
+
+    .feedback-modern,
+    .feedback {
+        margin: 15px 10px !important;
+        padding: 15px !important;
+        font-size: 1.1em !important;
+        line-height: 1.5 !important;
+        border-radius: 12px !important;
+    }
+
+    .feedback.correct,
+    .feedback-modern.correct {
+        background: linear-gradient(135deg, #d4edda, #c3e6cb) !important;
+        border: 2px solid #28a745 !important;
+        color: #155724 !important;
+    }
+
+    .feedback.incorrect,
+    .feedback-modern.incorrect {
+        background: linear-gradient(135deg, #f8d7da, #f5c6cb) !important;
+        border: 2px solid #dc3545 !important;
+        color: #721c24 !important;
+    }
+}
+
+/* ========== IMPROVE BUTTON STACKING ========== */
+@media (max-width: 768px) {
+
+    /* Buttons in result screens */
+    div[style*="text-align: center"]>button,
+    div[style*="text-align: center"]>.btn {
+        display: block !important;
+        margin-left: 15px !important;
+        margin-right: 15px !important;
+        margin-top: 15px !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* Action buttons in game */
+    .action-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        padding: 0 15px !important;
+        gap: 12px !important;
+    }
+
+    .action-buttons .btn,
+    .action-buttons button {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .reset-btn,
+    .modern-submit-btn {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* ========== PREVENT HORIZONTAL SCROLL ========== */
+* {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+
+    .page,
+    .container,
+    .game-area,
+    #game-area,
+    .flashcard-content,
+    .intro-content,
+    .result-content-enhanced,
+    .progress-content {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Fix any absolutely positioned elements */
+    * {
+        box-sizing: border-box !important;
+    }
+}
+
+/* ========== IMPROVE TAP TARGETS ========== */
+@media (max-width: 768px) {
+
+    /* All interactive elements */
+    button,
+    .btn,
+    a,
+    input,
+    select,
+    textarea,
+    .option-card,
+    .word-chip-modern,
+    .flashcard {
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+
+    /* Small icon buttons need special handling */
+    .speak-btn-small,
+    .icon-btn,
+    .icon-btn-enhanced {
+        min-width: 48px !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+    }
+}
+
+/* ========== LANDSCAPE ORIENTATION FIXES ========== */
+@media (max-width: 768px) and (orientation: landscape) {
+    body {
+        align-items: flex-start !important;
+        padding-top: 20px !important;
+    }
+
+    .haunted-house {
+        height: 220px !important;
+        margin: 15px auto !important;
+    }
+
+    .game-title {
+        font-size: 2.2em !important;
+        margin: 10px 0 !important;
+    }
+
+    .flashcard {
+        min-height: 320px !important;
+    }
+
+    .character-circle {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .character-icon {
+        font-size: 3.5em !important;
+    }
+
+    .big-key-container {
+        width: 220px !important;
+        height: 220px !important;
+    }
+
+    .energy-circle {
+        width: 130px !important;
+        height: 130px !important;
+    }
+}
+
+/* ========== POLISH & FINAL TOUCHES ========== */
+@media (max-width: 768px) {
+    /* Reduce motion for performance */
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Focus visible for accessibility */
+    button:focus-visible,
+    .btn:focus-visible,
+    input:focus-visible {
+        outline: 3px solid #667eea !important;
+        outline-offset: 2px !important;
+    }
+
+    /* Improve text readability */
+    p,
+    span,
+    div {
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+    }
+
+    /* Loading states */
+    .loading {
+        pointer-events: none !important;
+        opacity: 0.7 !important;
+    }
+}
+
+/* ========== EXTRA SMALL DEVICES ========== */
+@media (max-width: 360px) {
+    .game-title {
+        font-size: 2em !important;
+    }
+
+    .page-title-enhanced {
+        font-size: 1.3em !important;
+    }
+
+    .flashcard {
+        min-height: 350px !important;
+    }
+
+    button,
+    .btn {
+        font-size: 1em !important;
+        padding: 14px 20px !important;
+    }
+
+    .big-key-container {
+        width: 220px !important;
+        height: 220px !important;
+    }
+
+    .energy-circle {
+        width: 130px !important;
+        height: 130px !important;
+    }
+
+    .small-key {
+        width: 38px !important;
+        height: 38px !important;
+        transform: rotate(var(--angle)) translate(110px, -19px) rotate(calc(-1 * var(--angle))) !important;
+    }
+}

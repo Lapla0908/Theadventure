@@ -1,0 +1,668 @@
+/* ========================================
+   PREMIUM DESIGN SYSTEM
+   Ultra-modern, Glass Morphism, Premium UI
+   ======================================== */
+
+/* ========== DESIGN TOKENS ========== */
+:root {
+    /* Premium Color Palette */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --danger-gradient: linear-gradient(135deg, #f83600 0%, #f9d423 100%);
+
+    /* Glass Morphism Colors */
+    --glass-white: rgba(255, 255, 255, 0.25);
+    --glass-dark: rgba(0, 0, 0, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.18);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.20);
+    --shadow-glow: 0 0 24px rgba(102, 126, 234, 0.4);
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ========== GLASS MORPHISM SYSTEM ========== */
+
+.glass {
+    background: var(--glass-white);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-lg);
+}
+
+.glass-dark {
+    background: var(--glass-dark);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========== PREMIUM BUTTONS ========== */
+
+.btn-premium {
+    position: relative;
+    padding: 18px 42px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.btn-premium::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-premium:hover::before {
+    opacity: 1;
+}
+
+.btn-premium:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-premium:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-xl), var(--shadow-glow);
+}
+
+.btn-premium:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* Primary Button */
+.btn-primary-premium {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary-premium:hover {
+    box-shadow: 0 12px 48px rgba(102, 126, 234, 0.6);
+}
+
+/* Secondary Button */
+.btn-secondary-premium {
+    background: var(--glass-white);
+    backdrop-filter: blur(16px);
+    color: #667eea;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary-premium:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: #667eea;
+}
+
+/* Success Button */
+.btn-success-premium {
+    background: var(--success-gradient);
+    color: white;
+    box-shadow: 0 8px 32px rgba(79, 172, 254, 0.4);
+}
+
+/* Danger Button */
+.btn-danger-premium {
+    background: var(--danger-gradient);
+    color: white;
+    box-shadow: 0 8px 32px rgba(248, 54, 0, 0.4);
+}
+
+/* ========== PREMIUM CARDS ========== */
+
+.card-premium {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+.card-premium:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        var(--shadow-xl),
+        0 0 40px rgba(102, 126, 234, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ========== PREMIUM HOME PAGE ========== */
+
+.home-content {
+    position: relative;
+    z-index: 10;
+}
+
+.game-title {
+    color: gold !important;
+    -webkit-text-fill-color: gold !important;
+    filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.5));
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.game-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    animation: subtitleFade 2s ease-in-out infinite;
+}
+
+@keyframes subtitleFade {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
+}
+
+/* ========== PREMIUM MENU CARDS ========== */
+
+.menu-card {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.menu-card:hover::before {
+    opacity: 1;
+}
+
+.menu-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(102, 126, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.card-icon-wrapper {
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-lg);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 30px rgba(102, 126, 234, 0.6);
+    animation: iconPulse 2s ease-in-out infinite;
+    position: relative;
+}
+
+.card-icon-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    opacity: 0.3;
+    filter: blur(12px);
+    z-index: -1;
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow:
+            var(--shadow-lg),
+            0 0 30px rgba(102, 126, 234, 0.6);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow:
+            var(--shadow-xl),
+            0 0 40px rgba(102, 126, 234, 0.8);
+    }
+}
+
+.card-icon {
+    font-size: 4em;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.card-title {
+    color: white;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-description {
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.menu-card:hover .card-glow {
+    opacity: 1;
+}
+
+/* ========== PREMIUM FLASHCARD ========== */
+
+.flashcard {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-xl);
+    box-shadow:
+        var(--shadow-xl),
+        0 0 40px rgba(102, 126, 234, 0.2);
+    transition: none !important;
+    cursor: pointer;
+    animation: none !important;
+    transform: none !important;
+}
+
+.flashcard-front,
+.flashcard-back {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+}
+
+/* ========== PREMIUM GAME AREA ========== */
+
+.question-card-modern {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.08));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        var(--shadow-xl),
+        0 0 40px rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-2xl);
+}
+
+/* ========== PREMIUM OPTIONS ========== */
+
+.option-card {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.option-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.option-card:hover::before {
+    left: 100%;
+}
+
+.option-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(102, 126, 234, 0.6);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 30px rgba(102, 126, 234, 0.4);
+}
+
+.option-card:active {
+    transform: translateY(-3px) scale(0.98);
+}
+
+/* ========== PREMIUM EFFECTS ========== */
+
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatUp 2s ease-out forwards;
+}
+
+/* ========== PREMIUM ANIMATIONS ========== */
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+    }
+}
+
+.animate-slide-up {
+    opacity: 1 !important;
+    animation: slideInUp 0.6s var(--transition-bounce);
+}
+
+.animate-fade-scale {
+    opacity: 1 !important;
+    animation: fadeInScale 0.5s var(--transition-base);
+}
+
+.animate-glow {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Ensure menu cards are always visible */
+.menu-card.visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+}
+
+/* ========== PREMIUM SCROLLBAR ========== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: var(--radius-full);
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* ========== PREMIUM LOADING ========== */
+
+.loading-premium {
+    display: inline-block;
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.loading-premium::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 6px;
+    border-radius: 50%;
+    border: 6px solid;
+    border-color: rgba(102, 126, 234, 1) transparent rgba(102, 126, 234, 1) transparent;
+    animation: loading-spin 1.2s linear infinite;
+}
+
+@keyframes loading-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========== PREMIUM BADGES ========== */
+
+.badge-premium {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--glass-white);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    font-size: 0.9em;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ========== PREMIUM TRANSITIONS ========== */
+
+.page {
+    animation: pageTransition 0.5s var(--transition-base);
+}
+
+@keyframes pageTransition {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== PREMIUM OVERLAYS ========== */
+
+.overlay-premium {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========== PREMIUM SUCCESS/ERROR STATES ========== */
+
+.feedback.correct {
+    background: linear-gradient(135deg,
+        rgba(79, 172, 254, 0.2),
+        rgba(0, 242, 254, 0.2));
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(79, 172, 254, 0.5);
+    color: white;
+    box-shadow:
+        var(--shadow-lg),
+        0 0 30px rgba(79, 172, 254, 0.3);
+}
+
+.feedback.incorrect {
+    background: linear-gradient(135deg,
+        rgba(248, 54, 0, 0.2),
+        rgba(249, 212, 35, 0.2));
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(248, 54, 0, 0.5);
+    color: white;
+    box-shadow:
+        var(--shadow-lg),
+        0 0 30px rgba(248, 54, 0, 0.3);
+}
+
+/* ========== PREMIUM MOBILE ADJUSTMENTS ========== */
+
+@media (max-width: 768px) {
+    .btn-premium {
+        padding: 16px 32px;
+        font-size: 1.05em;
+    }
+
+    .card-premium {
+        padding: var(--spacing-lg);
+    }
+
+    .menu-card:hover {
+        transform: translateY(-8px) scale(1.02);
+    }
+}

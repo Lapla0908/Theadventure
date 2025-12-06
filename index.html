@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Crack the Code - English Vocabulary Game</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-game-styles.css">
+    <link rel="stylesheet" href="responsive-enhanced.css">
+    <link rel="stylesheet" href="mobile-optimized.css">
+    <link rel="stylesheet" href="premium-design.css">
+    <link rel="stylesheet" href="premium-animations.css">
+    <!-- Balanced Performance - Best of both worlds -->
+    <link rel="stylesheet" href="balanced-performance.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loader-wrapper">
+            <div class="loader"></div>
+            <div class="loader-castle">🏰</div>
+        </div>
+        <div class="loading-text">Loading Crack the Code...</div>
+        <div class="loading-progress">
+            <div class="progress-bar-load" id="progress-bar-load"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Trang chủ -->
+        <div id="home-page" class="page active">
+            <div class="home-content">
+                <button class="music-toggle-btn pulse-animation" id="music-toggle-btn" onclick="toggleBackgroundMusic()"
+                    title="Bật/Tắt nhạc nền">
+                    <span class="music-icon">🔇</span>
+                    <span class="music-text">Bật nhạc nền</span>
+                </button>
+
+                <div class="title-section">
+                    <h1 class="game-title">Crack the Code</h1>
+                    <p class="game-subtitle">English Vocabulary Learning Game</p>
+                </div>
+ 
+                <div class="haunted-house">
+                    <!-- Sky Elements -->
+                    <div class="sky">
+                        <div class="moon">
+                            <div class="crater crater-1"></div>
+                            <div class="crater crater-2"></div>
+                            <div class="crater crater-3"></div>
+                        </div>
+                        <div class="cloud cloud-1"></div>
+                        <div class="cloud cloud-2"></div>
+                        <div class="cloud cloud-3"></div>
+                        <div class="star star-1">✦</div>
+                        <div class="star star-2">✦</div>
+                        <div class="star star-3">✦</div>
+                        <div class="star star-4">✦</div>
+                        <div class="star star-5">✦</div>
+                        <div class="bat bat-1">🦇</div>
+                        <div class="bat bat-2">🦇</div>
+                        <div class="bat bat-3">🦇</div>
+                    </div>
+
+                    <!-- Ground and House -->
+                    <div class="ground">
+                        <!-- Trees -->
+                        <div class="tree tree-left">
+                            <div class="tree-trunk"></div>
+                            <div class="tree-leaves"></div>
+                        </div>
+                        <div class="tree tree-right">
+                            <div class="tree-trunk"></div>
+                            <div class="tree-leaves"></div>
+                        </div>
+
+                        <!-- Main House -->
+                        <div class="house">
+                            <div class="house-main">
+                                <div class="roof">
+                                    <div class="chimney">
+                                        <div class="smoke"></div>
+                                        <div class="smoke"></div>
+                                        <div class="smoke"></div>
+                                    </div>
+                                </div>
+                                <div class="house-body">
+                                    <div class="window-row">
+                                        <div class="window window-glow">
+                                            <div class="window-cross"></div>
+                                        </div>
+                                        <div class="window window-glow">
+                                            <div class="window-cross"></div>
+                                        </div>
+                                    </div>
+                                    <div class="door-area">
+                                        <div class="door">
+                                            <div class="door-knob"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tower -->
+                            <div class="tower">
+                                <div class="tower-roof"></div>
+                                <div class="tower-body">
+                                    <div class="tower-window"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Graves -->
+                        <div class="grave grave-1">
+                            <div class="grave-stone">RIP</div>
+                        </div>
+                        <div class="grave grave-2">
+                            <div class="grave-stone">RIP</div>
+                        </div>
+
+                        <!-- Ghosts -->
+                        <div class="ghost ghost-1">👻</div>
+                        <div class="ghost ghost-2">👻</div>
+
+                        <!-- Fog -->
+                        <div class="fog fog-1"></div>
+                        <div class="fog fog-2"></div>
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <div class="menu-card card-animate" onclick="showPage('flashcard-page')"
+                        style="animation-delay: 0.1s">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">📚</div>
+                        </div>
+                        <h3 class="card-title">Learn vocabulary</h3>
+                        <p class="card-description">Learn 12 new words from unit 6 with flashcards</p>
+                        <div class="card-stats">
+                            <span class="stat-badge">12 words</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+
+                    <div class="menu-card card-animate" onclick="showPage('game-intro')" style="animation-delay: 0.2s">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">🎮</div>
+                        </div>
+                        <h3 class="card-title">Play game</h3>
+                        <p class="card-description">Adventure through 3 rooms and crack the code</p>
+                        <div class="card-stats">
+                            <span class="stat-badge">3 rooms</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+
+                    <div class="menu-card card-animate" onclick="showPage('progress-page')"
+                        style="animation-delay: 0.3s">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">📊</div>
+                        </div>
+                        <h3 class="card-title">View progress</h3>
+                        <p class="card-description">View your learning results</p>
+                        <div class="card-stats">
+                            <span class="stat-badge">Statistics</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang giới thiệu game -->
+        <div id="game-intro" class="page">
+            <div class="intro-content">
+                <h2>Crack The Code</h2>
+                <p class="intro-text">
+                    Oh no! The main door is locked!<br>
+                    To unlock it, you have to explore three rooms inside.<br>
+                    Each room contains a hint and a vocabulary challenge.<br>
+                    Complete all three challenges and crack the code to escape!
+                </p>
+
+                <div class="game-rules">
+                    <h3>📜 Game Rules:</h3>
+                    <ul>
+                        <li>🎯 Experience 3 vocabulary challenge rooms</li>
+                        <li>✅ Complete all the questions correctly to get hints</li>
+                        <li>❌ Wrong 3 times in which room → Play that room again</li>
+                        <li>🔑 Collect enough 3 hints → Crack the code</li>
+                    </ul>
+                </div>
+
+                <div class="intro-buttons">
+                    <button class="btn btn-danger" onclick="startGame()">
+                        🚪 Start Adventure
+                    </button>
+                    <button class="btn btn-back" onclick="showPage('home-page')">
+                        ← Back
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang flashcard -->
+        <div id="flashcard-page" class="page">
+            <div class="flashcard-content">
+                <div class="flashcard-header-enhanced">
+                    <div class="header-title-section">
+                        <h2 class="page-title-enhanced">📚 Learn Vocabulary Unit 06</h2>
+                        <p class="page-subtitle-enhanced">Learn 12 new words about ecology</p>
+                    </div>
+                    <div class="header-controls">
+                        <button class="icon-btn icon-btn-enhanced" onclick="resetFlashcardProgress()" title="Reset Progress">
+                            <span class="icon-btn-icon">🔄</span>
+                        </button>
+                        <button class="icon-btn icon-btn-enhanced" onclick="shuffleCards()" title="Xáo trộn">
+                            <span class="icon-btn-icon">🔀</span>
+                        </button>
+                        <button class="icon-btn icon-btn-enhanced" onclick="toggleFavorite()" id="favorite-btn"
+                            title="Yêu thích">
+                            <span class="icon-btn-icon">⭐</span>
+                        </button>
+                        <button class="icon-btn icon-btn-enhanced" onclick="speakWord()" title="Phát âm">
+                            <span class="icon-btn-icon">🔊</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Professional Card Counter with Progress Bar -->
+                <div class="card-progress-section-enhanced">
+                    <div class="progress-info-enhanced">
+                        <div class="progress-numbers">
+                            <span class="current-card-number-big" id="current-card-num">1</span>
+                            <span class="progress-divider">/</span>
+                            <span class="total-cards-number">12</span>
+                        </div>
+                        <span class="progress-label-text">Cards</span>
+                    </div>
+                    <div class="progress-bar-wrapper-enhanced">
+                        <div class="progress-bar-container-enhanced">
+                            <div class="progress-bar-fill-enhanced" id="progress-bar"></div>
+                            <div class="progress-percentage-enhanced" id="progress-percentage">8%</div>
+                        </div>
+                        <div class="progress-labels-enhanced">
+                            <span class="label-start">🚀 Start</span>
+                            <span class="label-end">🎯 Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-badge">FRONT</div>
+                                <div class="word-header">
+                                    <h3 id="word">Abundant</h3>
+                                    <button class="speak-btn-small" onclick="speakWord()">🔊</button>
+                                </div>
+                                <div class="word-image">��</div>
+                                <p class="phonetic">/əˈbʌndənt/</p>
+                                <div class="card-hint">👆 Click to flip</div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-badge back-badge">BACK</div>
+                                <h3>Nghĩa tiếng Việt</h3>
+                                <p id="meaning">Dồi dào, phong phú</p>
+                                <div class="synonym-section">
+                                    <h4>🔄 Từ đồng nghĩa:</h4>
+                                    <p id="synonym">Plentiful, Rich</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-controls-enhanced">
+                    <button class="btn-flip-enhanced"
+                        onclick="document.getElementById('flashcard').classList.toggle('flipped')"
+                        title="Flip card (Space)">
+                        <span class="btn-icon-flip">🔄</span>
+                        <span class="btn-text-flip">Flip Card</span>
+                    </button>
+                </div>
+
+                <div class="flashcard-actions-enhanced">
+                    <button class="action-btn-enhanced action-know" onclick="markAsKnown()" title="Mark as known">
+                        <span class="action-icon">✓</span>
+                        <span class="action-text">Known</span>
+                    </button>
+                    <button class="action-btn-enhanced action-learning" onclick="markAsLearning()"
+                        title="Still learning">
+                        <span class="action-icon">📖</span>
+                        <span class="action-text">Learning</span>
+                    </button>
+                    <button class="action-btn-enhanced action-difficult" onclick="markAsDifficult()"
+                        title="Mark as difficult">
+                        <span class="action-icon">⚠️</span>
+                        <span class="action-text">Difficult</span>
+                    </button>
+                </div>
+
+                <button class="btn-back-enhanced" onclick="showPage('home-page')">
+                    <span class="back-icon">←</span>
+                    <span class="back-text">Back to Home</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Trang đánh giá sau khi học xong -->
+        <div id="feedback-page" class="page">
+            <div class="feedback-content-wrapper">
+                <div class="feedback-celebration">
+                    <div class="celebration-icon">🎉</div>
+                    <h2 class="feedback-title">Chúc mừng bạn!</h2>
+                    <p class="feedback-subtitle">Bạn đã hoàn thành 12/12 từ vựng Unit 06</p>
+                </div>
+
+                <div class="rating-section">
+                    <h3 class="rating-title">Đánh giá trải nghiệm của bạn</h3>
+                    <div class="star-rating" id="star-rating">
+                        <span class="star" data-rating="1" onclick="setRating(1)">
+                            <span class="star-filled">★</span>
+                            <span class="star-outline">☆</span>
+                        </span>
+                        <span class="star" data-rating="2" onclick="setRating(2)">
+                            <span class="star-filled">★</span>
+                            <span class="star-outline">☆</span>
+                        </span>
+                        <span class="star" data-rating="3" onclick="setRating(3)">
+                            <span class="star-filled">★</span>
+                            <span class="star-outline">☆</span>
+                        </span>
+                        <span class="star" data-rating="4" onclick="setRating(4)">
+                            <span class="star-filled">★</span>
+                            <span class="star-outline">☆</span>
+                        </span>
+                        <span class="star" data-rating="5" onclick="setRating(5)">
+                            <span class="star-filled">★</span>
+                            <span class="star-outline">☆</span>
+                        </span>
+                    </div>
+                    <p class="rating-text" id="rating-text">Chọn số sao để đánh giá</p>
+                </div>
+
+                <div class="comment-section">
+                    <h3 class="comment-title">Chia sẻ cảm nhận của bạn</h3>
+                    <textarea
+                        id="feedback-comment"
+                        class="feedback-textarea"
+                        placeholder="Nhập nhận xét của bạn về trải nghiệm học tập... (không bắt buộc)"
+                        maxlength="500"
+                        rows="5"
+                    ></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span>/500
+                    </div>
+                </div>
+
+                <div class="feedback-actions">
+                    <button class="btn-submit-feedback" onclick="submitFeedback()">
+                        <span class="btn-icon">✓</span>
+                        <span class="btn-text">Gửi đánh giá</span>
+                    </button>
+                    <button class="btn-skip-feedback" onclick="skipFeedback()">
+                        Bỏ qua
+                    </button>
+                </div>
+
+                <div class="feedback-stats">
+                    <div class="stat-item-feedback">
+                        <span class="stat-icon-feedback">📚</span>
+                        <div class="stat-content-feedback">
+                            <span class="stat-value-feedback" id="words-learned">0</span>
+                            <span class="stat-label-feedback">Từ đã học</span>
+                        </div>
+                    </div>
+                    <div class="stat-item-feedback">
+                        <span class="stat-icon-feedback">⏱️</span>
+                        <div class="stat-content-feedback">
+                            <span class="stat-value-feedback" id="learning-time">0</span>
+                            <span class="stat-label-feedback">Phút</span>
+                        </div>
+                    </div>
+                    <div class="stat-item-feedback">
+                        <span class="stat-icon-feedback">🎯</span>
+                        <div class="stat-content-feedback">
+                            <span class="stat-value-feedback">100%</span>
+                            <span class="stat-label-feedback">Hoàn thành</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang game chính -->
+        <div id="game-page" class="page">
+            <!-- Enhanced Game Header -->
+            <div class="game-header-enhanced">
+                <div class="game-stats-row">
+                    <div class="stat-item timer-stat" style="display: none;">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <span class="stat-label">Time</span>
+                            <span class="stat-value" id="timer">120</span>
+                        </div>
+                    </div>
+
+                    <div class="room-info-center">
+                        <div class="room-title-enhanced" id="room-title">Phòng 1: Quái vật 👹</div>
+                        <div class="room-progress">
+                            <span class="progress-text">Câu hỏi <span id="question-progress">1/12</span></span>
+                            <div class="mini-progress-bar">
+                                <div class="mini-progress-fill" id="mini-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-item lives-stat">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-content">
+                            <span class="stat-label">Lives</span>
+                            <span class="stat-value" id="lives">3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Navigation Breadcrumb -->
+                <div class="room-breadcrumb">
+                    <div class="breadcrumb-item" id="room-1-badge">
+                        <span class="room-icon">💎</span>
+                        <span class="room-name">Room 1</span>
+                    </div>
+                    <div class="breadcrumb-arrow">→</div>
+                    <div class="breadcrumb-item" id="room-2-badge">
+                        <span class="room-icon">👹</span>
+                        <span class="room-name">Room 2</span>
+                    </div>
+                    <div class="breadcrumb-arrow">→</div>
+                    <div class="breadcrumb-item" id="room-3-badge">
+                        <span class="room-icon">🧙‍♀️</span>
+                        <span class="room-name">Room 3</span>
+                    </div>
+                    <div class="breadcrumb-arrow">→</div>
+                    <div class="breadcrumb-item" id="final-badge">
+                        <span class="room-icon">🔐</span>
+                        <span class="room-name">Final</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-area-enhanced" id="game-area">
+                <!-- Nội dung game sẽ được load động -->
+            </div>
+
+            <div class="game-controls-bar">
+                <button class="btn btn-quit" onclick="quitGame()">
+                    ❌ Quit Game
+                </button>
+            </div>
+        </div>
+
+        <!-- Trang kết quả -->
+        <div id="result-page" class="page">
+            <div class="result-content-enhanced">
+                <div class="result-animation">
+                    <div class="result-icon" id="result-icon">🎉</div>
+                </div>
+
+                <h2 id="result-title">Congratulations!</h2>
+                <p id="result-message"></p>
+
+                <div class="result-stats" id="hints-collected"></div>
+
+                <div class="result-actions">
+                    <button class="btn btn-primary btn-large" onclick="showPage('home-page')">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">Home</span>
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="startGame()">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">Play Again</span>
+                    </button>
+                </div>
+
+                <!-- Share section -->
+                <div class="share-section">
+                    <p class="share-label">Share your achievement:</p>
+                    <div class="share-buttons">
+                        <button class="share-btn" onclick="shareResult('facebook')">📘 Facebook</button>
+                        <button class="share-btn" onclick="shareResult('twitter')">🐦 Twitter</button>
+                        <button class="share-btn" onclick="shareResult('copy')">📋 Copy Link</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang tiến độ -->
+        <div id="progress-page" class="page">
+            <div class="progress-content">
+                <h2>📊 Tiến độ học tập của bạn</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Số từ đã học</h3>
+                        <p class="stat-number" id="words-learned">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Độ chính xác</h3>
+                        <p class="stat-number" id="accuracy">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Số lần chơi</h3>
+                        <p class="stat-number" id="games-played">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Hoàn thành</h3>
+                        <p class="stat-number" id="completion-rate">0%</p>
+                    </div>
+                    <div class="stat-card animate-slide-up" onclick="toggleFeedbackList()" style="cursor: pointer;">
+                        <h3>📝 Đánh giá</h3>
+                        <p class="stat-number" id="total-feedbacks">0</p>
+                    </div>
+                </div>
+
+                <!-- Detailed Learning History Table -->
+                <div class="learning-history-section">
+                    <div class="history-header">
+                        <h3>📋 THỐNG KÊ KẾT QUẢ</h3>
+                        <div class="unit-selector-wrapper">
+                            <select id="unit-selector" class="unit-dropdown" onchange="loadUnitHistory()">
+                                <option value="1">Unit 1</option>
+                                <option value="2">Unit 2</option>
+                                <option value="3">Unit 3</option>
+                                <option value="4">Unit 4</option>
+                                <option value="5">Unit 5</option>
+                                <option value="6" selected>Unit 6</option>
+                                <option value="7">Unit 7</option>
+                                <option value="8">Unit 8</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="history-table-wrapper">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Số từ đã học</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <tr>
+                                    <td colspan="2" class="no-data">Chưa có dữ liệu học tập</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="history-actions">
+                        <button class="btn-export" onclick="exportHistory()">
+                            📥 Export CSV
+                        </button>
+                        <button class="btn-clear" onclick="clearHistory()">
+                            🗑️ Xóa lịch sử
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback List Section -->
+                <div class="feedback-list-section" id="feedback-list-section" style="display: none;">
+                    <div class="feedback-list-header">
+                        <h3>📝 DANH SÁCH ĐÁNH GIÁ</h3>
+                        <button class="btn-close-feedback" onclick="toggleFeedbackList()">✕</button>
+                    </div>
+
+                    <div class="feedback-items-wrapper" id="feedback-items-wrapper">
+                        <div class="no-feedback-message">Chưa có đánh giá nào</div>
+                    </div>
+
+                    <div class="feedback-list-actions">
+                        <button class="btn-clear" onclick="clearFeedbacks()">
+                            🗑️ Xóa tất cả đánh giá
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-chart">
+                    <h3>📈 Tiến độ theo tuần</h3>
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+                <button class="btn btn-back" onclick="showPage('home-page')">
+                    ← Quay lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="vocabulary.js"></script>
+    <script src="script.js"></script>
+    <script src="premium-init.js"></script>
+    <!-- Balanced Performance - Optimizes premium effects -->
+    <script src="balanced-init.js"></script>
+</body>
+
+</html>

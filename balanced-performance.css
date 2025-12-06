@@ -1,0 +1,202 @@
+/* ========================================
+   BALANCED PERFORMANCE
+   Vừa đẹp, vừa mượt - Best of both worlds
+   ======================================== */
+
+/* ========== KEEP PREMIUM DESIGN, OPTIMIZE PERFORMANCE ========== */
+
+/* Reduce backdrop-filter blur (lighter on GPU) */
+.glass,
+.glass-dark,
+.card-premium,
+.menu-card,
+.flashcard,
+.question-card-modern,
+.option-card,
+.btn-premium {
+    backdrop-filter: blur(8px) !important; /* Reduced from 16-20px */
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Optimize shadows - keep but simplify */
+.btn-premium,
+.card-premium,
+.menu-card,
+.flashcard {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-premium:hover,
+.card-premium:hover,
+.menu-card:hover {
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3) !important;
+}
+
+/* Keep icon animations but reduce frequency */
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03); /* Reduced from 1.05 */
+    }
+}
+
+.card-icon-wrapper {
+    animation: iconPulse 3s ease-in-out infinite !important; /* Slower: 3s instead of 2s */
+}
+
+/* Keep floating but reduce */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px); /* Reduced from -20px */
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite !important; /* Slower */
+}
+
+/* Optimize transitions - faster but smooth */
+.btn-premium,
+.card-premium,
+.menu-card,
+.option-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* Simplify hover transforms */
+.menu-card:hover {
+    transform: translateY(-6px) scale(1.01) !important; /* Reduced scale */
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px) scale(1.01) !important;
+}
+
+/* Keep glow but slower */
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(102, 126, 234, 0.5); /* Reduced intensity */
+    }
+}
+
+.animate-glow {
+    animation: glowPulse 3s ease-in-out infinite !important; /* Slower */
+}
+
+/* Disable only on low-end mobile devices */
+@media (max-width: 768px) and (max-device-width: 768px) {
+    /* Reduce effects on mobile */
+    .card-icon-wrapper {
+        animation: iconPulse 4s ease-in-out infinite !important;
+    }
+
+    .animate-float,
+    .game-title,
+    .game-subtitle {
+        animation-duration: 5s !important;
+    }
+
+    /* Lighter backdrop blur on mobile */
+    .glass,
+    .card-premium,
+    .menu-card {
+        backdrop-filter: blur(4px) !important;
+    }
+}
+
+/* Optimize page transitions - keep but faster */
+.page {
+    animation: pageTransition 0.3s ease !important; /* Reduced from 0.5s */
+}
+
+/* Keep button ripple but optimize */
+.btn-premium::before,
+.btn-premium::after {
+    transition: all 0.4s ease !important; /* Reduced from 0.6s */
+}
+
+/* Optimize scroll animations */
+.animate-slide-up {
+    animation: slideInUp 0.4s ease !important; /* Reduced from 0.6s */
+}
+
+/* Keep shimmer but slower */
+@keyframes shimmer {
+    0% { background-position: -500px 0; }
+    100% { background-position: 500px 0; }
+}
+
+.animate-shine {
+    background-size: 500px auto !important; /* Reduced from 1000px */
+    animation: shimmer 3s linear infinite !important; /* Slower */
+}
+
+/* Optimize will-change usage */
+.btn-premium:hover,
+.menu-card:hover,
+.card-premium:hover {
+    will-change: transform, box-shadow;
+}
+
+.btn-premium:not(:hover),
+.menu-card:not(:hover),
+.card-premium:not(:hover) {
+    will-change: auto;
+}
+
+/* Reduce infinite animation complexity on battery-saving mode */
+@media (prefers-reduced-motion: reduce) {
+    .card-icon-wrapper,
+    .animate-float,
+    .animate-pulse,
+    .animate-glow {
+        animation: none !important;
+    }
+}
+
+/* Keep premium look but optimize background animations */
+body {
+    background-size: 300% 300% !important; /* Reduced from 400% */
+    animation: gradientBG 20s ease infinite !important; /* Slower from 15s */
+}
+
+/* Optimize particle rendering */
+.particle {
+    will-change: transform, opacity;
+    contain: layout style paint;
+}
+
+/* Smart GPU acceleration */
+.gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Optimize shadow rendering on cards */
+.menu-card::before,
+.card-premium::before {
+    will-change: opacity;
+}
+
+/* Optimize text shadows on mobile */
+@media (max-width: 768px) {
+    .game-title,
+    .card-title {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important; /* Lighter shadow */
+    }
+}
+
+/* Keep effects but optimize stagger timing */
+.stagger-1 { animation-delay: 0.05s !important; }
+.stagger-2 { animation-delay: 0.1s !important; }
+.stagger-3 { animation-delay: 0.15s !important; }
+.stagger-4 { animation-delay: 0.2s !important; }
+.stagger-5 { animation-delay: 0.25s !important; }

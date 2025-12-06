@@ -1,0 +1,396 @@
+/* ========================================
+   PERFORMANCE OPTIMIZATION
+   Fix lag and freezing issues
+   ======================================== */
+
+/* ========== DISABLE HEAVY EFFECTS ========== */
+
+/* Remove expensive backdrop-filter (causes GPU lag) */
+.glass,
+.glass-dark,
+.card-premium,
+.menu-card,
+.flashcard,
+.question-card-modern,
+.option-card,
+.btn-premium,
+.btn-secondary-premium {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Simplify backgrounds - remove blur */
+.glass {
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.glass-dark {
+    background: rgba(0, 0, 0, 0.85) !important;
+}
+
+.card-premium,
+.menu-card {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.9) 100%) !important;
+}
+
+.question-card-modern {
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.flashcard-front,
+.flashcard-back {
+    background: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* ========== SIMPLIFY SHADOWS ========== */
+
+/* Reduce shadow layers (multiple shadows are expensive) */
+.btn-premium,
+.card-premium,
+.menu-card,
+.flashcard,
+.option-card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-premium:hover,
+.card-premium:hover,
+.menu-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Remove glow effects (expensive) */
+.animate-glow,
+.card-icon-wrapper::after {
+    animation: none !important;
+    display: none !important;
+}
+
+/* ========== DISABLE INFINITE ANIMATIONS ========== */
+
+/* Stop all infinite animations that run constantly */
+.animate-pulse,
+.animate-heartbeat,
+.animate-float,
+.animate-levitate,
+.animate-glow,
+.animate-shine,
+.animate-rainbow,
+.animate-spin {
+    animation: none !important;
+}
+
+/* Stop icon pulse */
+.card-icon-wrapper {
+    animation: none !important;
+}
+
+/* Stop title animations */
+.game-title,
+.game-subtitle {
+    animation: none !important;
+}
+
+/* ========== SIMPLIFY HOVER EFFECTS ========== */
+
+/* Reduce transform complexity on hover */
+.menu-card:hover,
+.card-premium:hover {
+    transform: translateY(-4px) !important;
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px) !important;
+}
+
+.option-card:hover {
+    transform: translateY(-3px) !important;
+}
+
+/* Remove 3D tilt effect (expensive calculation) */
+.menu-card,
+.option-card,
+.flashcard {
+    transform: none !important;
+    perspective: none !important;
+}
+
+/* ========== DISABLE PARTICLE SYSTEMS ========== */
+
+/* Hide particle elements */
+.particle,
+.card-glow {
+    display: none !important;
+}
+
+/* Disable shimmer effects */
+.shimmer,
+.animate-shine {
+    display: none !important;
+    animation: none !important;
+}
+
+/* ========== OPTIMIZE TRANSITIONS ========== */
+
+/* Use faster, simpler transitions */
+* {
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease !important;
+}
+
+/* Remove slow transitions */
+.btn-premium,
+.card-premium,
+.menu-card,
+.option-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease !important;
+}
+
+/* ========== REMOVE COMPLEX PSEUDO ELEMENTS ========== */
+
+/* Disable ::before and ::after animations */
+.btn-premium::before,
+.btn-premium::after,
+.card-premium::before,
+.menu-card::before,
+.option-card::before {
+    display: none !important;
+}
+
+/* ========== SIMPLIFY BACKGROUNDS ========== */
+
+/* Remove animated gradients */
+body {
+    background: linear-gradient(135deg, #f5a623, #ff8c42) !important;
+    background-size: 100% 100% !important;
+    animation: none !important;
+}
+
+body::before {
+    display: none !important;
+}
+
+/* ========== DISABLE SCROLL ANIMATIONS ========== */
+
+/* Remove scroll-triggered animations on mobile */
+@media (max-width: 768px) {
+    .animate-slide-up,
+    .animate-fade-scale,
+    .animate-fade-in-up,
+    .animate-fade-in-down,
+    .animate-bounce-in,
+    .animate-scale-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ========== OPTIMIZE TRANSFORMS ========== */
+
+/* Use simpler transforms */
+.card-icon {
+    transform: none !important;
+    filter: none !important;
+}
+
+/* Remove text shadows (slightly expensive) */
+@media (max-width: 768px) {
+    .game-title,
+    .game-subtitle,
+    .card-title,
+    .btn-premium {
+        text-shadow: none !important;
+    }
+}
+
+/* ========== DISABLE FLOATING ELEMENTS ========== */
+
+.loader-castle {
+    animation: none !important;
+}
+
+/* ========== REDUCE BLUR EFFECTS ========== */
+
+/* Remove all blur filters */
+* {
+    filter: none !important;
+}
+
+/* Keep only essential filters */
+.card-icon-wrapper {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) !important;
+}
+
+/* ========== OPTIMIZE BORDER RADIUS ========== */
+
+/* Slightly reduce border radius for better performance */
+@media (max-width: 768px) {
+    .btn-premium,
+    .card-premium,
+    .menu-card {
+        border-radius: 16px !important;
+    }
+}
+
+/* ========== DISABLE PAGE TRANSITIONS ========== */
+
+.page {
+    animation: none !important;
+}
+
+.overlay-premium {
+    animation: none !important;
+}
+
+/* ========== OPTIMIZE LOADING STATES ========== */
+
+.loading-premium::after {
+    border-width: 4px !important;
+}
+
+/* ========== REDUCE COMPLEXITY ON LOW-END DEVICES ========== */
+
+@media (max-width: 768px) {
+    /* Remove all gradients on mobile */
+    .btn-primary-premium,
+    .btn-success-premium,
+    .btn-danger-premium {
+        background: #667eea !important;
+    }
+
+    .btn-secondary-premium {
+        background: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* Simplify cards */
+    .menu-card,
+    .card-premium,
+    .flashcard {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+
+    /* Remove hover effects on touch devices */
+    .menu-card:hover,
+    .card-premium:hover,
+    .btn-premium:hover,
+    .option-card:hover {
+        transform: none !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+}
+
+/* ========== FORCE HARDWARE ACCELERATION (carefully) ========== */
+
+.btn-premium,
+.menu-card,
+.flashcard {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* Remove will-change after interaction */
+.btn-premium:not(:hover),
+.menu-card:not(:hover) {
+    will-change: auto;
+}
+
+/* ========== DISABLE CONFETTI AND HEAVY ANIMATIONS ========== */
+
+@keyframes confetti {
+    to {
+        display: none;
+    }
+}
+
+/* ========== OPTIMIZE SCROLLBAR ========== */
+
+::-webkit-scrollbar-thumb {
+    background: #667eea !important;
+    box-shadow: none !important;
+}
+
+/* ========== DISABLE RAINBOW AND COMPLEX FILTERS ========== */
+
+@keyframes rainbow,
+@keyframes aurora,
+@keyframes gradient-shift {
+    to {
+        transform: none;
+        filter: none;
+    }
+}
+
+/* ========== REDUCE MOTION FOR BETTER PERFORMANCE ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== FORCE SIMPLE RENDERING ========== */
+
+* {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* ========== DISABLE COMPLEX STACKING CONTEXTS ========== */
+
+.menu-card,
+.card-premium,
+.btn-premium {
+    isolation: auto !important;
+}
+
+/* ========== OPTIMIZE REPAINTS ========== */
+
+/* Contain layout changes */
+.menu-card,
+.card-premium,
+.question-card-modern {
+    contain: layout style;
+}
+
+/* ========== FINAL PERFORMANCE TWEAKS ========== */
+
+/* Reduce animation count */
+.stagger-1,
+.stagger-2,
+.stagger-3,
+.stagger-4,
+.stagger-5 {
+    animation-delay: 0s !important;
+}
+
+/* Remove multiple shadow layers */
+.feedback.correct,
+.feedback.incorrect {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Simplify option cards */
+.option-btn-modern,
+.word-chip-modern {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ========== EMERGENCY PERFORMANCE MODE ========== */
+
+/* If still laggy, uncomment this to disable ALL animations */
+/*
+* {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+*/
